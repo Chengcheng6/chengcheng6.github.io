@@ -8,7 +8,7 @@ if (siteNav) {
     ["Publications", "publications.html"],
     ["Conferences", "conferences.html"],
     ["Honors and Awards", "honors.html"],
-    ["CV", "cv.pdf"],
+    ["CV", "CV.pdf"],
   ];
   const currentPage = location.pathname.split("/").pop() || "index.html";
   const links = document.createElement("ul");

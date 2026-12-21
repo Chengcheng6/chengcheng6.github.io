@@ -1,4 +1,4 @@
-/* Shared styles for the new navigation and Research page. */
+/* Shared navigation and Research */
 .site-nav {
   background: #fff;
   border-bottom: 1px solid #dbe4e8;
@@ -88,6 +88,9 @@
   padding-top: 1.5rem;
 }
 
+.research-area, .research-interests { font-size: 16px; line-height: 1.5; color: #394b53; }
+.research-project h4 { font-size: 17px; color: #254a59; margin-top: 2.2rem; }
+#carma-cloud .research-figure { max-width: 100%; }
 .research-project h3 {
   font-size: 20px;
 }
@@ -220,7 +223,7 @@ a.page-link:hover, a.page-link:focus {
 .selected-works {
   list-style: none;
   padding: 0;
-  margin-bottom: 3rem;
+  margin-bottom: 0;
 }
 
 .selected-works li {
@@ -237,9 +240,35 @@ a.page-link:hover, a.page-link:focus {
   font-size: 14px;
 }
 
-#all {
-  padding-top: 2.5rem;
-  border-top: 1px solid #c8dce3;
+#all { scroll-margin-top: 2rem; }
+#all .reference-heading { margin: 2.6rem 0 1.2rem; align-items: center; gap: 1.2rem; }
+#publications { margin: 0; }
+.sort-order {
+  display: inline-flex;
+  border: 1px solid #96bcc7;
+  border-radius: 5px;
+  background: #f3f8fa;
+}
+.sort-order button {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: 500 14px/1.5 Roboto, Arial, sans-serif;
+  color: #155a73;
+  cursor: pointer;
+  min-height: 40px;
+  padding: .8rem 1.4rem;
+}
+.sort-order button:hover { text-decoration: underline; }
+.sort-order button[aria-pressed="true"] { color: #fff; background: #09677a; }
+.sort-order button:focus-visible { outline-color: #116174; }
+.publication-year h4 {
+  color: #254a59;
+  margin: 2.4rem 0 0;
+  font-size: 24px;
+}
+@media (max-width: 600px) {
+  .publication-year h4 { font-size: 21px; }
 }
 
 .citations {
@@ -270,9 +299,10 @@ a.page-link:hover, a.page-link:focus {
   margin: 0 0 .25rem;
 }
 
-.citations .work-title {
+.citations .work-title { font-weight: 500; }
+.honors-list, .citations .work-title {
   color: #233e49;
-  font-weight: 500;
+  line-height: 1.5;
   font-size: 17px;
 }
 
@@ -312,7 +342,7 @@ a.page-link:hover, a.page-link:focus {
     padding-left: 1.65em;
   }
 
-  .citations .work-title {
+  .honors-list, .citations .work-title {
     font-size: 16px;
   }
 
@@ -350,7 +380,8 @@ a.page-link:hover, a.page-link:focus {
   font-weight: 500;
 }
 
-.references .meeting-years ~ h2 {
+.references .meeting-years ~ h2,
+.publication-year h4 {
   border-bottom: 2px solid #b5d2dc;
   padding-bottom: .8rem;
   margin-bottom: 0;
@@ -391,8 +422,4 @@ a.page-link:hover, a.page-link:focus {
 .home-profile .contact-info li a {
   color: #fff;
   overflow-wrap: anywhere;
-}
-
-.footer .container a {
-  color: #52636c;
 }
