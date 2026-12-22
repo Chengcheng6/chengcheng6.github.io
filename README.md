@@ -1,8 +1,8 @@
 # Welcome to Cheng-Cheng Liu's Homepage!
 
-### 2026: This redesigned GitHub Homepage was created in 2026/12/17  
+### 2026: This GitHub Homepage was redesigned in 2026/12/17  
 
-### 2024: Since Jan. 2024, my homepage was ported from [USTC Homepage](http://home.ustc.edu.cn/~lcc666/) to [Github Pages](https://chengcheng6.github.io).  
+### 2024: Since Jan. 2024, my homepage was ported from [USTC Homepage](http://home.ustc.edu.cn/~lcc666/) to [GitHub Pages](https://chengcheng6.github.io).  
 
 <br>
 
