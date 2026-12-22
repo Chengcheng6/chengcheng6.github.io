@@ -1,31 +1,62 @@
 /* Shared navigation and Research */
 .site-nav {
   background: #fff;
-  border-bottom: 1px solid #dbe4e8;
+  border-bottom: 1px solid #cadde3;
+  padding: 10px 12px;
 }
 
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 1.5rem;
-  list-style: none;
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
-  padding: .25rem 1.25rem;
+  padding: 3px;
+  gap: 2px;
+  list-style: none;
+  background: #eff5f6;
+  border-radius: 8px;
 }
 
 .site-nav a {
-  border-bottom: 2px solid transparent;
-  color: #254a59;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  height: 100%;
+  padding: 6px 13px;
+  border-radius: 5px;
+  color: #26576a;
   font-weight: 600;
-  padding: 1.25rem .4rem;
+  text-align: center;
 }
 
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
-  border-color: #297d98;
+.site-nav a:hover {
+  background: #dcebed;
   text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  background: #09697b;
+  color: #fff;
+}
+
+/* Keep all six links visible in two rows on phones. */
+@media (max-width: 660px) {
+  .site-nav { padding: 7px 8px; }
+  .site-nav ul {
+    display: grid;
+    width: min(100%, 480px);
+    grid-template-columns: 1fr 1.38fr 1fr;
+  }
+  .site-nav a {
+    min-height: 42px;
+    padding: 4px 2px;
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
 }
 
 .site-nav a:focus-visible,
@@ -39,11 +70,13 @@
 }
 
 .page-title {
+  color: #394b53;
   font-size: 34px;
 }
 
 .research-subtitle {
-  font-size: 21px;
+  color: #254a59;
+  font-size: 24px;
   margin-top: 2.2rem;
 }
 
@@ -58,22 +91,57 @@
   margin: 1.5rem 0 .5rem;
 }
 
+.research-areas-credit {
+  margin: 8px 0 0;
+  color: #52636c;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+  text-wrap: balance;
+}
+
 .research-areas a {
-  align-items: center;
-  background: #f3f8fa;
-  border: 1px solid #d4e3e8;
-  border-radius: 4px;
-  color: #254a59;
   display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d4e3e8;
+  border-radius: 6px;
+  background: #f3f8fa;
+  color: #254a59;
   font-weight: 600;
-  justify-content: center;
-  min-height: 76px;
-  padding: 1.2rem;
   text-align: center;
 }
 
-.research-areas a:hover {
+/* Each research area uses one quadrant of the same 2-by-2 illustration. */
+.research-areas a::before {
+  content: "";
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: url("../research/research-areas.jpg") no-repeat;
+  background-size: 202% 202%;
+}
+
+.research-areas .model::before { background-position: left top; }
+.research-areas .stratosphere::before { background-position: right top; }
+.research-areas .aerosols::before { background-position: left bottom; }
+.research-areas .clouds::before { background-position: right bottom; }
+
+.research-areas span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.86em;
+  margin: 10px 7px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.research-areas a:hover,
+.research-areas a:focus-visible {
   background: #e5f1f5;
+  border-color: #69a2b4;
+  box-shadow: 0 3px 8px #1b4d6017;
   text-decoration: none;
 }
 
@@ -82,11 +150,17 @@
   scroll-margin-top: 1.5rem;
 }
 
-.research-project + .research-project {
-  border-top: 1px solid #e3ebee;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
+.research-area > .section-title {
+  margin-bottom: 2.5rem;
 }
+
+.research-area > .research-project {
+  border-top: 2px solid #b5d2dc;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+}
+
+.research-project > h3 { margin-top: 0; }
 
 .research-area, .research-interests { font-size: 16px; line-height: 1.5; color: #394b53; }
 .research-project h4 { font-size: 17px; color: #254a59; margin-top: 2.2rem; }
@@ -130,19 +204,9 @@
 }
 
 @media (max-width: 479px) {
-  .site-nav ul {
-    gap: 0 .9rem;
-  }
-
-  .site-nav a {
-    padding: .8rem .2rem;
-  }
-
-  .research-areas a {
-    font-size: 14px;
-    min-height: 68px;
-    padding: .75rem;
-  }
+  .research-areas { gap: 9px; }
+  .research-areas a { font-size: 13.5px; }
+  .research-areas span { min-height: 3em; }
 
   .page-title {
     font-size: 28px;
@@ -237,7 +301,7 @@ a.page-link:hover, a.page-link:focus {
 
 .selected-works small {
   color: #536972;
-  font-size: 14px;
+  font-size: inherit;
 }
 
 #all { scroll-margin-top: 2rem; }
@@ -300,10 +364,23 @@ a.page-link:hover, a.page-link:focus {
 }
 
 .citations .work-title { font-weight: 500; }
-.honors-list, .citations .work-title {
-  color: #233e49;
+.honors-list, .citations .work-title { color: #233e49; }
+.honors-list, .citations .work-title, .selected-works a {
   line-height: 1.5;
   font-size: 17px;
+}
+
+/* Keep the superscript envelope with the author, including on narrow screens. */
+.corresponding {
+  white-space: nowrap;
+}
+
+.corresponding svg {
+  color: #096985;
+  width: .87em;
+  height: .87em;
+  margin-left: .16em;
+  vertical-align: .32em;
 }
 
 .citations .note {
@@ -327,13 +404,25 @@ a.page-link:hover, a.page-link:focus {
   margin-top: .65rem;
 }
 
+/* Each journal DOI follows its citation in the same paragraph.
+   Keep it together when possible. Short lines may wrap on small screens. */
+.publication-year .citations p > cite:first-child + a[href^="https://doi.org/"] {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
 @media (max-width: 600px) {
+  .publication-year .citations p > cite:first-child + a[href^="https://doi.org/"] {
+    display: block;
+  }
+
   .references {
     padding: 2.5rem 1.6rem;
     font-size: 15px;
   }
 
-  .references h2 {
+  .references h2, .research-subtitle {
     font-size: 21px;
     margin-bottom: .8rem;
   }
@@ -342,7 +431,7 @@ a.page-link:hover, a.page-link:focus {
     padding-left: 1.65em;
   }
 
-  .honors-list, .citations .work-title {
+  .honors-list, .citations .work-title, .selected-works a {
     font-size: 16px;
   }
 

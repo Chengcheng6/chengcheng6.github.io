@@ -8,7 +8,6 @@
 
 ### *Note*:
 Last updated: 2026/12/21 <br>
-Beta_0.2 version for the redesigned homepage codes <br>
+Version Beta_1.0 for the redesigned homepage <br>
 
-Acknowledgments: I would like to acknowledge the help from ChatGPT to redesign this new Homepage in 2026, which is a scheme update from my old Homepage without AI in 2024 ([Archived PhD Homepage](https://chengcheng6.github.io/homepage-PhD/)).
-
+Acknowledgments: I would like to acknowledge the help from ChatGPT in redesigning this new Homepage in 2026. The new design builds on my original homepage, which I developed independently in 2024 without AI assistance ([Archived PhD Homepage](https://chengcheng6.github.io/homepage-PhD/)).
